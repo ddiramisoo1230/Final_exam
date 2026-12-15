@@ -1,1 +1,1357 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영어 5형식 완전 정복</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Malgun Gothic', Arial, sans-serif;
+    background: #f4f7fc;
+    color: #243247;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+header {
+    background: linear-gradient(135deg, #183153, #3976c5);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 8px #00000012;
+}
+
+nav a {
+    color: #285ca0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    margin: 40px 0;
+    scroll-margin-top: 150px;
+}
+
+h2 {
+    color: #234f89;
+    font-size: 27px;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 18px 0;
+    box-shadow: 0 4px 15px #00000009;
+}
+
+.step {
+    color: #3976c5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.s, .v, .o, .c, .p {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 7px;
+    margin: 3px;
+    font-weight: bold;
+}
+
+.s {
+    background: #e0ebff;
+    color: #2456a4;
+}
+
+.v {
+    background: #ffe8dc;
+    color: #b34b25;
+}
+
+.o {
+    background: #ddf5e8;
+    color: #13805a;
+}
+
+.c {
+    background: #eee2ff;
+    color: #7942b2;
+}
+
+.p {
+    background: #eeeeee;
+    color: #555555;
+}
+
+.formula {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.example {
+    font-size: 21px;
+    margin: 18px 0 5px;
+}
+
+.translation {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.tip {
+    background: #eef4ff;
+    border-left: 4px solid #3976c5;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.focus {
+    border: 2px solid #a78bda;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+th {
+    background: #eef4ff;
+}
+
+button {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 12px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: white;
+    color: #243247;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+button:hover:not(:disabled) {
+    background: #e9f1ff;
+    border-color: #3976c5;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.primary {
+    background: #3976c5;
+    color: white;
+    border: none;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.primary:hover:not(:disabled) {
+    background: #285ca0;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.correct {
+    background: #d7f5e3 !important;
+    border-color: #26945b !important;
+    color: #17613a;
+}
+
+.wrong {
+    background: #ffe3e3 !important;
+    border-color: #d75d5d !important;
+    color: #a52b2b;
+}
+
+.feedback {
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+.feedback:empty {
+    display: none;
+}
+
+.progress {
+    width: 100%;
+    height: 12px;
+    border-radius: 10px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #3976c5;
+    transition: width 0.3s;
+}
+
+.score {
+    font-size: 20px;
+    font-weight: bold;
+    color: #285ca0;
+}
+
+.mission {
+    padding: 20px;
+    background: #eef4ff;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.slot {
+    min-height: 100px;
+    border: 2px dashed #b9c7db;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.slot small {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.slot strong {
+    font-size: 17px;
+}
+
+.word-bank {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.center {
+    text-align: center;
+}
+
+footer {
+    background: #183153;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 29px;
+    }
+
+    .grid, .options {
+        grid-template-columns: 1fr;
+    }
+
+    .slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p>ENGLISH GRAMMAR FOR BEGINNERS</p>
+    <h1>문장 탐험대 🚀</h1>
+    <h2 style="color:white;">영어 5형식 완전 정복!</h2>
+    <p>기초 개념부터 문장 조립 게임까지!</p>
+</header>
+
+<nav>
+    <a href="#basic">기본 개념</a>
+    <a href="#patterns">1~4형식</a>
+    <a href="#change">형식 전환</a>
+    <a href="#fifth">5형식</a>
+    <a href="#quiz">복습 퀴즈</a>
+    <a href="#game">문장 게임</a>
+</nav>
+
+<main>
+
+<!-- STEP 1: 기본 개념 -->
+
+<section id="basic">
+<p class="step">STEP 01 · BASIC CONCEPTS</p>
+<h2>📚 문장을 이루는 기본 요소</h2>
+
+<div class="grid">
+
+    <div class="card">
+        <h3><span class="s">주어 (S)</span></h3>
+        <p>문장의 주인공으로, 누가 또는 무엇이 행동하는지를 나타내.</p>
+        <p>예: I, You, She, They</p>
+    </div>
+
+    <div class="card">
+        <h3><span class="v">동사 (V)</span></h3>
+        <p>주어의 행동이나 상태를 나타내.</p>
+        <p>예: run, love, teach, am</p>
+    </div>
+
+    <div class="card">
+        <h3><span class="o">목적어 (O)</span></h3>
+        <p>동작의 대상이 되는 말이야.</p>
+        <p>예: me, you, English</p>
+    </div>
+
+    <div class="card">
+        <h3><span class="c">보어 (C)</span></h3>
+        <p>주어나 목적어의 상태, 정체 등을 설명하는 말이야.</p>
+        <p>예: happy, a teacher, a genius</p>
+    </div>
+
+</div>
+
+<div class="card">
+<h3>한눈에 보는 영어 5형식</h3>
+
+<table>
+<tr>
+    <th>형식</th>
+    <th>문장 구조</th>
+</tr>
+<tr>
+    <td>1형식</td>
+    <td><span class="s">S</span> + <span class="v">V</span></td>
+</tr>
+<tr>
+    <td>2형식</td>
+    <td><span class="s">S</span> + <span class="v">V</span> + <span class="c">C</span></td>
+</tr>
+<tr>
+    <td>3형식</td>
+    <td><span class="s">S</span> + <span class="v">V</span> + <span class="o">O</span></td>
+</tr>
+<tr>
+    <td>4형식</td>
+    <td><span class="s">S</span> + <span class="v">V</span> + <span class="o">IO</span> + <span class="o">DO</span></td>
+</tr>
+<tr>
+    <td>5형식</td>
+    <td><span class="s">S</span> + <span class="v">V</span> + <span class="o">O</span> + <span class="c">OC</span></td>
+</tr>
+</table>
+
+<p>IO: 간접목적어 / DO: 직접목적어 / OC: 목적격 보어</p>
+</div>
+</section>
+
+<!-- STEP 2: 1~4형식 -->
+
+<section id="patterns">
+<p class="step">STEP 02 · SENTENCE PATTERNS</p>
+<h2>🧩 1형식부터 4형식까지</h2>
+
+<div class="card">
+<h3>1형식 — 가장 기본적인 문장</h3>
+
+<div class="formula">
+    <span class="s">주어</span> +
+    <span class="v">동사</span>
+</div>
+
+<p>1형식은 주어와 동사로만 기본 의미가 완성되는 문장이야.</p>
+
+<div class="example">
+    <span class="s">I</span>
+    <span class="v">run.</span>
+</div>
+
+<p class="translation">나는 달린다.</p>
+
+<div class="tip">
+목적어나 보어 없이도 문장의 기본 의미가 완성돼!
+</div>
+</div>
+
+<div class="card">
+<h3>2형식 — 주어를 설명하는 문장</h3>
+
+<div class="formula">
+    <span class="s">주어</span> +
+    <span class="v">동사</span> +
+    <span class="c">주격 보어</span>
+</div>
+
+<p>2형식에서는 보어가 등장해. 이때 보어는 주어의 상태나 정체를 설명하는 주격 보어야.</p>
+
+<div class="example">
+    <span class="s">I</span>
+    <span class="v">am</span>
+    <span class="c">happy.</span>
+</div>
+
+<p class="translation">나는 행복하다.</p>
+
+<div class="tip">
+행복한 사람은 누구일까? 바로 주어인 I야!
+<br>
+I → happy
+</div>
+</div>
+
+<div class="card">
+<h3>💡 잠깐! 자동사와 타동사</h3>
+
+<p>1형식과 2형식에는 목적어가 없으므로 자동사 용법의 동사가 사용돼. 특히 2형식에서는 주어와 보어를 연결하는 동사가 필요해.</p>
+
+<div class="grid">
+    <div class="card">
+        <h3>자동사</h3>
+        <p>목적어를 직접 받지 않는 동사</p>
+        <p>
+            arrive : 도착하다<br>
+            listen : 듣다<br>
+            live : 살다<br>
+            run : 달리다
+        </p>
+        <p><b>They arrived.</b></p>
+        <p>그들은 도착했다.</p>
+    </div>
+
+    <div class="card">
+        <h3>타동사</h3>
+        <p>목적어를 직접 받는 동사</p>
+        <p>
+            discuss : 논의하다<br>
+            answer : 답하다<br>
+            marry : 결혼하다<br>
+            love : 사랑하다
+        </p>
+        <p><b>We discuss the problem.</b></p>
+        <p>우리는 그 문제를 논의한다.</p>
+    </div>
+</div>
+
+<div class="tip">
+하나의 동사가 자동사와 타동사 두 가지로 사용되기도 해.
+<br><br>
+I run. → 나는 달린다. (자동사)
+<br>
+I run a store. → 나는 가게를 운영한다. (타동사)
+<br><br>
+answer, marry도 문장에 따라 자동사로 사용될 수 있어.
+</div>
+</div>
+
+<div class="card">
+<h3>3형식 — 목적어의 등장!</h3>
+
+<div class="formula">
+    <span class="s">주어</span> +
+    <span class="v">동사</span> +
+    <span class="o">목적어</span>
+</div>
+
+<p>드디어 목적어가 등장했어! 이제 행동의 대상이 누구인지, 무엇인지 명확하게 알 수 있어.</p>
+
+<div class="example">
+    <span class="s">I</span>
+    <span class="v">love</span>
+    <span class="o">you.</span>
+</div>
+
+<p class="translation">나는 너를 사랑한다.</p>
+
+<div class="tip">
+누구를 사랑할까? → you!
+<br>
+you는 사랑하는 대상이므로 목적어야.
+</div>
+</div>
+
+<div class="card">
+<h3>4형식 — 누구에게 무엇을?</h3>
+
+<div class="formula">
+    <span class="s">주어</span> +
+    <span class="v">동사</span> +
+    <span class="o">간접목적어</span> +
+    <span class="o">직접목적어</span>
+</div>
+
+<p>4형식에서는 목적어가 두 개 등장해.</p>
+
+<p>
+<b>간접목적어:</b> 누구에게?<br>
+<b>직접목적어:</b> 무엇을?
+</p>
+
+<div class="example">
+    <span class="s">You</span>
+    <span class="v">teach</span>
+    <span class="o">me</span>
+    <span class="o">English.</span>
+</div>
+
+<p class="translation">너는 나에게 영어를 가르친다.</p>
+
+<div class="tip">
+누구에게? → me (간접목적어)
+<br>
+무엇을? → English (직접목적어)
+</div>
+</div>
+
+</section>
+
+<!-- STEP 3: 형식 전환 -->
+
+<section id="change">
+<p class="step">STEP 03 · TRANSFORMATION</p>
+<h2>🔄 3형식과 4형식의 전환</h2>
+
+<div class="card">
+
+<p>많은 4형식 문장은 같은 의미를 유지하면서 3형식으로 바꿀 수 있어.</p>
+
+<p>간접목적어와 직접목적어의 위치를 바꾸고, 간접목적어 앞에 알맞은 전치사를 넣으면 돼!</p>
+
+<h3>4형식</h3>
+
+<div class="example">
+    <span class="s">I</span>
+    <span class="v">asked</span>
+    <span class="o">her</span>
+    <span class="o">a favor.</span>
+</div>
+
+<p class="center">⬇ 목적어 위치 변경 + 전치사 of</p>
+
+<h3>3형식</h3>
+
+<div class="example">
+    <span class="s">I</span>
+    <span class="v">asked</span>
+    <span class="o">a favor</span>
+    <span class="p">of her.</span>
+</div>
+
+<p class="translation">나는 그녀에게 부탁했다.</p>
+
+<p>3형식에서는 a favor가 목적어이고, of her는 전치사구야.</p>
+
+<h3>어떤 전치사를 사용해야 할까?</h3>
+
+<table>
+<tr>
+    <th>전치사</th>
+    <th>대표 동사</th>
+</tr>
+<tr>
+    <td><b>to</b></td>
+    <td>give, bring, send, teach</td>
+</tr>
+<tr>
+    <td><b>for</b></td>
+    <td>buy, make, get, cook</td>
+</tr>
+<tr>
+    <td><b>of</b></td>
+    <td>ask</td>
+</tr>
+</table>
+
+<div class="tip">
+<b>암기 꿀팁!</b><br>
+for을 사용하는 buy, make, get, cook과 of를 사용하는 ask를 먼저 기억하자!
+<br><br>
+give, bring, send 등의 대표적인 수여동사는 to를 사용해.
+단, 모든 3형식과 4형식 문장이 서로 전환되는 것은 아니야.
+</div>
+
+</div>
+</section>
+
+<!-- STEP 4: 5형식 -->
+
+<section id="fifth">
+<p class="step">STEP 04 · THE FIFTH PATTERN</p>
+<h2>⭐ 드디어, 5형식!</h2>
+
+<div class="card focus">
+
+<div class="formula">
+    <span class="s">주어</span> +
+    <span class="v">동사</span> +
+    <span class="o">목적어</span> +
+    <span class="c">목적격 보어</span>
+</div>
+
+<p>보어는 주어나 목적어를 설명하는 역할을 하지?</p>
+
+<p>5형식의 보어는 주어가 아닌 <b>목적어의 상태, 정체 또는 행동</b>을 설명해. 그래서 목적격 보어라고 불러.</p>
+
+<div class="example">
+    <span class="s">They</span>
+    <span class="v">called</span>
+    <span class="o">him</span>
+    <span class="c">a genius.</span>
+</div>
+
+<p class="translation">그들은 그를 천재라고 불렀다.</p>
+
+<div class="tip">
+천재라고 불린 사람은 누구일까?
+<br><br>
+They? ❌
+<br>
+him? ⭕
+<br><br>
+<b>him → a genius</b>
+<br>
+a genius는 주어가 아닌 목적어 him을 설명하고 있어!
+</div>
+</div>
+
+<div class="card">
+<h3>2형식과 5형식의 차이</h3>
+
+<p><b>2형식</b></p>
+
+<div class="example">
+    <span class="s">I</span>
+    <span class="v">am</span>
+    <span class="c">happy.</span>
+</div>
+
+<p>happy는 주어 I를 설명해.</p>
+
+<hr>
+
+<p><b>5형식</b></p>
+
+<div class="example">
+    <span class="s">You</span>
+    <span class="v">make</span>
+    <span class="o">me</span>
+    <span class="c">happy.</span>
+</div>
+
+<p>happy는 목적어 me를 설명해.</p>
+
+</div>
+
+<div class="card">
+<h3>4형식과 5형식의 차이</h3>
+
+<p><b>4형식</b></p>
+
+<div class="example">
+    <span class="s">She</span>
+    <span class="v">made</span>
+    <span class="o">me</span>
+    <span class="o">a cake.</span>
+</div>
+
+<p>그녀는 나에게 케이크를 만들어 주었다.</p>
+<p>me와 a cake는 서로 다른 대상이야.</p>
+
+<hr>
+
+<p><b>5형식</b></p>
+
+<div class="example">
+    <span class="s">She</span>
+    <span class="v">made</span>
+    <span class="o">me</span>
+    <span class="c">happy.</span>
+</div>
+
+<p>그녀는 나를 행복하게 했다.</p>
+<p>happy는 me의 상태를 설명해.</p>
+
+<div class="tip">
+목적어와 그 뒤에 오는 표현 사이에 설명하는 관계가 있는지 확인해 봐!
+</div>
+
+</div>
+
+<div class="card">
+<h3>목적격 보어의 다양한 형태</h3>
+
+<table>
+<tr>
+    <th>형태</th>
+    <th>예문</th>
+</tr>
+<tr>
+    <td>명사</td>
+    <td>They called him <span class="c">a genius.</span></td>
+</tr>
+<tr>
+    <td>형용사</td>
+    <td>You make me <span class="c">happy.</span></td>
+</tr>
+<tr>
+    <td>to부정사</td>
+    <td>I want you <span class="c">to smile.</span></td>
+</tr>
+<tr>
+    <td>동사원형</td>
+    <td>She made him <span class="c">laugh.</span></td>
+</tr>
+</table>
+
+<p>동사에 따라 사용할 수 있는 목적격 보어의 형태가 달라져.</p>
+</div>
+
+</section>
+
+<!-- STEP 5: 복습 퀴즈 -->
+
+<section id="quiz">
+<p class="step">STEP 05 · REVIEW QUIZ</p>
+<h2>📝 개념 복습 퀴즈</h2>
+<p>지금까지 배운 내용을 얼마나 기억하고 있는지 확인해 보자!</p>
+
+<div class="card">
+    <div class="score" id="quizScore">점수: 0 / 5</div>
+    <div id="quizCount">0 / 5 문제 완료</div>
+    <div class="progress">
+        <div class="progress-bar" id="quizProgress"></div>
+    </div>
+</div>
+
+<div id="quizContainer"></div>
+
+<button class="primary" onclick="renderQuiz()">
+    🔄 다시 풀기
+</button>
+
+</section>
+
+<!-- STEP 6: 문장 조립 게임 -->
+
+<section id="game">
+<p class="step">STEP 06 · SENTENCE BUILDER</p>
+<h2>🎮 5형식 문장을 완성하라!</h2>
+
+<p>한국어 문장을 읽고 알맞은 영어 표현을 순서대로 선택해 봐.</p>
+
+<div class="card">
+
+    <div id="gameArea">
+
+        <h3 id="missionNumber"></h3>
+
+        <div class="score" id="gameScore"></div>
+
+        <div class="progress">
+            <div class="progress-bar" id="gameProgress"></div>
+        </div>
+
+        <div class="mission" id="missionText"></div>
+
+        <div class="slots" id="slots"></div>
+
+        <p class="center">
+            표현을 선택해 빈칸을 채워 보자!
+        </p>
+
+        <div class="word-bank" id="wordBank"></div>
+
+        <div class="center">
+            <button class="primary" id="checkButton" onclick="checkSentence()">
+                정답 확인
+            </button>
+
+            <button id="resetButton" onclick="resetSentence()">
+                초기화
+            </button>
+
+            <button class="primary" id="nextButton" onclick="nextMission()" hidden>
+                다음 미션 →
+            </button>
+        </div>
+
+        <div id="gameFeedback" class="feedback"></div>
+
+    </div>
+
+    <div id="gameResult" class="center" hidden></div>
+
+</div>
+
+<div class="tip">
+    <b>오늘의 핵심!</b><br>
+    5형식 = 주어 + 동사 + 목적어 + 목적격 보어
+    <br>
+    목적격 보어는 목적어를 설명한다!
+</div>
+
+</section>
+
+</main>
+
+<footer>
+    <h3>🎉 Great Job!</h3>
+    <p>영어 5형식 완전 정복</p>
+    <p>오늘도 영어 실력이 한 단계 성장했어!</p>
+</footer>
+
+<script>
+
+// =============================
+// 복습 퀴즈 데이터
+// =============================
+
+const quizzes = [
+    {
+        question: "다음 중 1형식 문장은 무엇일까?",
+        options: [
+            "I am happy.",
+            "I love you.",
+            "I run.",
+            "You teach me English."
+        ],
+        answer: 2,
+        explanation: "I는 주어, run은 동사야. 주어와 동사로만 구성되어 있으므로 1형식이야."
+    },
+    {
+        question: "다음 중 자동사를 사용한 문장은 무엇일까?",
+        options: [
+            "We discuss the problem.",
+            "She answers the question.",
+            "He married her.",
+            "They arrived."
+        ],
+        answer: 3,
+        explanation: "arrive는 목적어 없이 사용되는 자동사야."
+    },
+    {
+        question: "I bought her a gift.를 3형식으로 바꿀 때 알맞은 전치사는?",
+        options: [
+            "to",
+            "for",
+            "of",
+            "at"
+        ],
+        answer: 1,
+        explanation: "buy는 for을 사용해. I bought a gift for her."
+    },
+    {
+        question: "I am happy.와 You make me happy.에서 happy가 설명하는 대상은 각각 무엇일까?",
+        options: [
+            "I / me",
+            "I / You",
+            "You / me",
+            "am / make"
+        ],
+        answer: 0,
+        explanation: "2형식의 보어는 주어를, 5형식의 보어는 목적어를 설명해."
+    },
+    {
+        question: "다음 중 5형식 문장은 무엇일까?",
+        options: [
+            "She gave me a pen.",
+            "She is a teacher.",
+            "They called him a genius.",
+            "I love English."
+        ],
+        answer: 2,
+        explanation: "a genius가 목적어 him을 설명하고 있으므로 5형식이야."
+    }
+];
+
+let quizScore = 0;
+let completed = 0;
+let answered = [];
+
+function renderQuiz() {
+
+    quizScore = 0;
+    completed = 0;
+    answered = new Array(quizzes.length).fill(false);
+
+    const container = document.getElementById("quizContainer");
+
+    container.innerHTML = "";
+
+    quizzes.forEach((quiz, index) => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+
+        title.textContent =
+            "Q" + (index + 1) + ". " + quiz.question;
+
+        card.appendChild(title);
+
+        const options = document.createElement("div");
+        options.className = "options";
+
+        quiz.options.forEach((option, choice) => {
+
+            const button = document.createElement("button");
+
+            button.textContent =
+                (choice + 1) + ". " + option;
+
+            button.onclick = function() {
+                checkQuiz(index, choice, card);
+            };
+
+            options.appendChild(button);
+
+        });
+
+        card.appendChild(options);
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.setAttribute("aria-live", "polite");
+
+        card.appendChild(feedback);
+
+        container.appendChild(card);
+
+    });
+
+    updateQuizScore();
+}
+
+function checkQuiz(index, choice, card) {
+
+    if (answered[index]) return;
+
+    answered[index] = true;
+    completed++;
+
+    const quiz = quizzes[index];
+    const buttons = card.querySelectorAll("button");
+    const feedback = card.querySelector(".feedback");
+
+    buttons.forEach((button, i) => {
+
+        button.disabled = true;
+
+        if (i === quiz.answer) {
+            button.classList.add("correct");
+        }
+
+        if (i === choice && choice !== quiz.answer) {
+            button.classList.add("wrong");
+        }
+
+    });
+
+    if (choice === quiz.answer) {
+
+        quizScore++;
+
+        feedback.className = "feedback correct";
+        feedback.textContent =
+            "🎉 정답! " + quiz.explanation;
+
+    } else {
+
+        feedback.className = "feedback wrong";
+        feedback.textContent =
+            "아쉬워! " + quiz.explanation;
+
+    }
+
+    updateQuizScore();
+}
+
+function updateQuizScore() {
+
+    document.getElementById("quizScore").textContent =
+        "점수: " + quizScore + " / " + quizzes.length;
+
+    document.getElementById("quizCount").textContent =
+        completed + " / " + quizzes.length + " 문제 완료";
+
+    document.getElementById("quizProgress").style.width =
+        (completed / quizzes.length * 100) + "%";
+}
+
+
+// =============================
+// 문장 조립 게임 데이터
+// =============================
+
+const missions = [
+    {
+        korean: "너는 나를 행복하게 한다.",
+        answer: ["You", "make", "me", "happy"],
+        words: ["happy", "me", "You", "a gift", "make", "am"],
+        explanation: "happy는 목적어 me의 상태를 설명해."
+    },
+    {
+        korean: "그들은 그를 천재라고 불렀다.",
+        answer: ["They", "called", "him", "a genius"],
+        words: ["him", "a genius", "gave", "They", "called", "to him"],
+        explanation: "천재라고 불린 사람은 him이야."
+    },
+    {
+        korean: "그녀는 방을 깨끗하게 유지한다.",
+        answer: ["She", "keeps", "the room", "clean"],
+        words: ["clean", "She", "the room", "a room", "keeps", "is"],
+        explanation: "clean은 목적어 the room의 상태를 설명해."
+    },
+    {
+        korean: "나는 네가 웃기를 원한다.",
+        answer: ["I", "want", "you", "to smile"],
+        words: ["you", "smiles", "I", "to smile", "want", "give"],
+        explanation: "want + 목적어 + to부정사 구조야."
+    },
+    {
+        korean: "그 영화는 우리를 울게 했다.",
+        answer: ["The movie", "made", "us", "cry"],
+        words: ["cry", "us", "The movie", "to cry", "made", "gave"],
+        explanation: "사역동사 make의 능동형은 목적어 뒤에 동사원형을 사용해."
+    }
+];
+
+let currentMission = 0;
+let gameScore = 0;
+let selected = [null, null, null, null];
+let solved = false;
+let attempts = 0;
+
+const roles = [
+    "주어 (S)",
+    "동사 (V)",
+    "목적어 (O)",
+    "목적격 보어 (OC)"
+];
+
+const colors = ["s", "v", "o", "c"];
+
+function loadMission() {
+
+    selected = [null, null, null, null];
+    solved = false;
+    attempts = 0;
+
+    const mission = missions[currentMission];
+
+    document.getElementById("missionNumber").textContent =
+        "MISSION " + (currentMission + 1) + " / " + missions.length;
+
+    document.getElementById("missionText").textContent =
+        mission.korean;
+
+    document.getElementById("gameScore").textContent =
+        "첫 시도 성공: " + gameScore + " / " + missions.length;
+
+    document.getElementById("gameProgress").style.width =
+        (currentMission / missions.length * 100) + "%";
+
+    document.getElementById("gameFeedback").textContent = "";
+
+    document.getElementById("nextButton").hidden = true;
+    document.getElementById("checkButton").hidden = false;
+    document.getElementById("resetButton").disabled = false;
+
+    renderWords();
+}
+
+function renderWords() {
+
+    const mission = missions[currentMission];
+
+    const slots = document.getElementById("slots");
+    const bank = document.getElementById("wordBank");
+
+    slots.innerHTML = "";
+    bank.innerHTML = "";
+
+    roles.forEach((role, index) => {
+
+        const slot = document.createElement("button");
+        slot.className = "slot";
+
+        const label = document.createElement("small");
+        label.textContent = role;
+
+        const word = document.createElement("strong");
+        word.className = colors[index];
+
+        word.textContent =
+            selected[index] === null ? "___" : selected[index];
+
+        slot.appendChild(label);
+        slot.appendChild(word);
+
+        slot.onclick = function() {
+
+            if (solved) return;
+
+            selected[index] = null;
+
+            document.getElementById("gameFeedback").textContent = "";
+
+            renderWords();
+
+        };
+
+        slot.disabled = solved;
+
+        slots.appendChild(slot);
+
+    });
+
+    mission.words.forEach(word => {
+
+        const button = document.createElement("button");
+
+        button.textContent = word;
+
+        button.disabled =
+            solved ||
+            selected.includes(word) ||
+            !selected.includes(null);
+
+        button.onclick = function() {
+
+            const emptyIndex = selected.indexOf(null);
+
+            if (emptyIndex !== -1 && !solved) {
+
+                selected[emptyIndex] = word;
+
+                document.getElementById("gameFeedback").textContent = "";
+
+                renderWords();
+
+            }
+
+        };
+
+        bank.appendChild(button);
+
+    });
+
+    document.getElementById("checkButton").disabled =
+        selected.includes(null) || solved;
+
+}
+
+function checkSentence() {
+
+    if (selected.includes(null) || solved) return;
+
+    attempts++;
+
+    const mission = missions[currentMission];
+
+    const correct = selected.every((word, index) =>
+        word === mission.answer[index]
+    );
+
+    const feedback = document.getElementById("gameFeedback");
+
+    if (correct) {
+
+        solved = true;
+
+        if (attempts === 1) {
+            gameScore++;
+        }
+
+        feedback.className = "feedback correct";
+
+        feedback.textContent =
+            "🎉 미션 성공! " +
+            mission.answer.join(" ") +
+            ". " +
+            mission.explanation;
+
+        document.getElementById("gameScore").textContent =
+            "첫 시도 성공: " + gameScore + " / " + missions.length;
+
+        document.getElementById("gameProgress").style.width =
+            ((currentMission + 1) / missions.length * 100) + "%";
+
+        document.getElementById("nextButton").hidden = false;
+        document.getElementById("checkButton").hidden = true;
+        document.getElementById("resetButton").disabled = true;
+
+        document.getElementById("nextButton").textContent =
+            currentMission === missions.length - 1
+            ? "결과 보기"
+            : "다음 미션 →";
+
+        renderWords();
+
+    } else {
+
+        feedback.className = "feedback wrong";
+
+        const wrongIndex = selected.findIndex(
+            (word, index) => word !== mission.answer[index]
+        );
+
+        feedback.textContent =
+            "다시 생각해 봐! " +
+            roles[wrongIndex] +
+            " 자리를 확인해 보자. 선택한 칸을 누르면 표현을 뺄 수 있어.";
+
+    }
+}
+
+function resetSentence() {
+
+    if (solved) return;
+
+    selected = [null, null, null, null];
+
+    document.getElementById("gameFeedback").textContent = "";
+
+    renderWords();
+
+}
+
+function nextMission() {
+
+    if (!solved) return;
+
+    currentMission++;
+
+    if (currentMission < missions.length) {
+
+        loadMission();
+
+    } else {
+
+        showResult();
+
+    }
+}
+
+function showResult() {
+
+    document.getElementById("gameArea").hidden = true;
+
+    const result = document.getElementById("gameResult");
+
+    result.hidden = false;
+
+    result.innerHTML = `
+        <h2>🏆 모든 미션 완료!</h2>
+        <h1 style="color:#3976c5; font-size:48px;">
+            ${gameScore * 20}점
+        </h1>
+        <p>첫 시도에 ${gameScore}개의 문장을 완성했어!</p>
+        <p>
+            ${gameScore === missions.length
+                ? "완벽해! 이제 5형식 마스터야!"
+                : "다시 도전해서 100점을 받아 보자!"}
+        </p>
+        <button class="primary" onclick="restartGame()">
+            🔄 다시 도전하기
+        </button>
+    `;
+
+}
+
+function restartGame() {
+
+    currentMission = 0;
+    gameScore = 0;
+
+    document.getElementById("gameResult").hidden = true;
+    document.getElementById("gameArea").hidden = false;
+
+    loadMission();
+}
+
+
+// 페이지가 열리면 실행
+
+renderQuiz();
+loadMission();
+
+</script>
+
+</body>
+</html>
+
